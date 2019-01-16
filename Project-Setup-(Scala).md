@@ -10,8 +10,8 @@ Looking for Java instructions? Go to [Project Setup (Java)](https://github.com/i
 ### 1. Create an SBT project
 Start a new SBT project. An easy way to do this is with the `scala-seed` Giter8 template, like this:
 ```bash
-# This tutorial uses the project name "Flashbot Scala Example", which initializes the project
-# in a new directory named "flashbot-scala-example".
+# This tutorial uses the project name "Flashbot Scala Example", which initializes
+# the project in a new directory named "flashbot-scala-example".
 $ sbt new scala/scala-seed.g8
 ```
 
