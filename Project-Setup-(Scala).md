@@ -24,13 +24,14 @@ hello world
 [success] Total time: 1 s, completed Jan 16, 2019 12:59:58 PM
 ```
 
-### Add the Flashbot dependency
+### 2. Add the Flashbot dependency
 In the build.sbt, change the `libraryDependencies` line to:
 ```
 libraryDependencies ++= Seq(scalaTest % Test,
-  "com.infixtrading" %% "flashbot-client" % "0.0.1-SNAPSHOT",
-  "com.infixtrading" %% "flashbot-server" % "0.0.1-SNAPSHOT"
+  "com.infixtrading" %% "flashbot-client" % "0.1.1",
+  "com.infixtrading" %% "flashbot-server" % "0.1.1"
 )
+```
 
 ## Cluster Mode
 
