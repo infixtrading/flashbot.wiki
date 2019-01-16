@@ -1,0 +1,1 @@
+Standalone java setup
