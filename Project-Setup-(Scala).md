@@ -5,6 +5,6 @@ This page describes two different ways to setup a Flashbot project in Scala:
 
 Looking for Java instructions? Go to [Project Setup (Java)](https://github.com/infixtrading/flashbot/wiki/Project-Setup-(Java))
 
-# Standalone Mode
+## Standalone Mode
 
-# Cluster Mode
+## Cluster Mode
