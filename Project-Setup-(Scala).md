@@ -36,10 +36,66 @@ libraryDependencies ++= Seq(scalaTest % Test,
 
 Along with the main Flashbot server components, and the Flashbot JVM client, this also pulls in Akka as a transitive dependency.
 
-### 3. Create a TradingEngine
-First, if you used the Giter8 template, delete the Hello.scala file that comes with it:
+### 3. Configuration
+Flashbot and Akka use [Typesafe Config](https://github.com/lightbend/config) for configuration. Create a file named application.conf in the root directory of your project and add the following lines:
+```
+akka {
+  persistence {
+    journal {
+      plugin = akka.persistence.journal.leveldb
+
+      leveldb {
+        dir = ~/flashbot-data/journal
+        compaction-intervals {
+          "*" = 10000
+        }
+      }
+    }
+
+    snapshot-store {
+      plugin = akka.persistence.snapshot-store.local
+      local.dir = ~/flashbot-data/snapshot-store
+    }
+  }
+}
+```
+
+This configures Akka to use LevelDB and the ~/flashbot-data directory for all PersistentActors (including Flashbot TradingEngines) in the system we're about to create.
+
+### 4. Create a default TradingEngine
+First, if you used the Giter8 template, delete the Hello.scala and HelloSpec.scala files that come with it:
 ```bash
 $ rm src/main/scala/example/Hello.scala
+$ rm src/test/scala/example/HelloSpec.scala
+```
+
+Create a new Scala file (src/main/scala/example/Server.scala) that will hold our main app. In it, we'll create a new actor system named "example-system" and a TradingEngine actor with the default props. Here's what Server.scala should look like:
+
+```scala
+package example
+
+import akka.actor.ActorSystem
+import akka.pattern.ask
+import akka.util.Timeout
+import com.infixtrading.flashbot.engine.TradingEngine
+import com.infixtrading.flashbot.models.api.{Ping, Pong}
+
+import scala.concurrent.Await
+import scala.concurrent.duration._
+
+object Server extends App {
+  // Create the actor system and trading engine
+  val system = ActorSystem("example-system")
+  val engine = system.actorOf(TradingEngine.props("example-engine"))
+
+  // Ping the trading engine. Prints the result, which is a Pong(<'started at' timestamp>).
+  implicit val timeout = Timeout(1.second)
+  val pong = Await.result((engine ? Ping).mapTo[Pong], timeout.duration)
+  println(s"Engine started at: ${pong.startedAt}")
+
+  // Shutdown the system and exit.
+  system.terminate()
+}
 ```
 
 ## Cluster Mode
