@@ -17,6 +17,7 @@ $ sbt new scala/scala-seed.g8
 
 Ensure everything is working by navigating to the directory and running the project. This should print "hello" to the console.
 ```bash
+$ cd flashbot-scala-example
 $ sbt run
 [info] ... a bunch of logging ...
 [info] Running example.Hello
@@ -31,6 +32,14 @@ libraryDependencies ++= Seq(scalaTest % Test,
   "com.infixtrading" %% "flashbot-client" % "0.1.1",
   "com.infixtrading" %% "flashbot-server" % "0.1.1"
 )
+```
+
+Along with the main Flashbot server components, and the Flashbot JVM client, this also pulls in Akka as a transitive dependency.
+
+### 3. Create a TradingEngine
+First, if you used the Giter8 template, delete the Hello.scala file that comes with it:
+```bash
+$ rm src/main/scala/example/Hello.scala
 ```
 
 ## Cluster Mode
