@@ -69,7 +69,7 @@ $ rm src/main/scala/example/Hello.scala
 $ rm src/test/scala/example/HelloSpec.scala
 ```
 
-Create a new Scala file (src/main/scala/example/Server.scala) that will hold our main app. In it, we'll create a new actor system named "example-system" and a TradingEngine actor with the default props. Here's what Server.scala should look like:
+Create a new Scala file (src/main/scala/example/Server.scala) that will hold our main app. In it, we'll create a new actor system named "example-system" and a TradingEngine actor with the default props. Then we'll ping the engine to ensure that is started properly. Here's what Server.scala should look like:
 
 ```scala
 package example
@@ -84,11 +84,12 @@ import scala.concurrent.Await
 import scala.concurrent.duration._
 
 object Server extends App {
+
   // Create the actor system and trading engine
   val system = ActorSystem("example-system")
   val engine = system.actorOf(TradingEngine.props("example-engine"))
 
-  // Ping the trading engine. Prints the result, which is a Pong(<'started at' timestamp>).
+  // Ping the trading engine. Prints the resulting Pong timestamp.
   implicit val timeout = Timeout(1.second)
   val pong = Await.result((engine ? Ping).mapTo[Pong], timeout.duration)
   println(s"Engine started at: ${pong.startedAt}")
