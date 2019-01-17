@@ -6,6 +6,7 @@ This page describes two different ways to setup a Flashbot project in Scala:
 Looking for Java instructions? Go to [Project Setup (Java)](https://github.com/infixtrading/flashbot/wiki/Project-Setup-(Java))
 
 ## Standalone Mode
+We refer to a Flashbot project as "standalone" if the Akka system that it's running on consists of only one node. Flashbot standlone projects can therefore be run on a non-clustered Akka actor system, as is done in this example and in tests.
 
 ### 1. Create an SBT project
 Start a new SBT project. An easy way to do this is with the `scala-seed` Giter8 template, like this:
@@ -39,28 +40,14 @@ Along with the main Flashbot server components, and the Flashbot JVM client, thi
 ### 3. Configuration
 Flashbot and Akka use [Typesafe Config](https://github.com/lightbend/config) for configuration. Create a file named application.conf in the root directory of your project and add the following lines:
 ```
-akka {
-  persistence {
-    journal {
-      plugin = akka.persistence.journal.leveldb
-
-      leveldb {
-        dir = ~/flashbot-data/journal
-        compaction-intervals {
-          "*" = 10000
-        }
-      }
-    }
-
-    snapshot-store {
-      plugin = akka.persistence.snapshot-store.local
-      local.dir = ~/flashbot-data/snapshot-store
-    }
-  }
+flashbot {
+  engine-root = "flashbot_data"
 }
 ```
 
-This configures Akka to use LevelDB and the ~/flashbot-data directory for all PersistentActors (including Flashbot TradingEngines) in the system we're about to create.
+This is the configuration file that we'll use to override and customize Flashbot behavior in later tutorials.
+
+This configures Akka to use LevelDB and the ./flashbot_data directory for all PersistentActors (including Flashbot TradingEngines) in the system. Check out the [reference config](https://github.com/infixtrading/flashbot/blob/master/modules/server/src/main/resources/reference.conf) to see all the defaults.
 
 ### 4. Create a default TradingEngine
 First, if you used the Giter8 template, delete the Hello.scala and HelloSpec.scala files that come with it:
