@@ -100,5 +100,15 @@ object Server extends App {
 }
 ```
 
+### 5. Run it
+Executing `sbt run` should result in the following output:
+
+```bash
+$ sbt run
+[info] ... logging ...
+[info] Engine started at: 2019-01-17T23:32:00.533Z
+[success] Total time: 5 s, completed Jan 17, 2019 5:32:01 PM
+```
+
 ## Cluster Mode
 
