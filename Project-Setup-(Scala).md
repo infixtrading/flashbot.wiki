@@ -37,17 +37,23 @@ libraryDependencies ++= Seq(scalaTest % Test,
 
 Along with the main Flashbot server components, and the Flashbot JVM client, this also pulls in Akka as a transitive dependency.
 
+Additionally, you should add `fork in run := true` to your project settings. This allows `sbt run` to exit properly.
+
+The final built.sbt should look like this: [add link](http://google.com)
+
 ### 3. Configuration
-Flashbot and Akka use [Typesafe Config](https://github.com/lightbend/config) for configuration. Create a file named application.conf in the root directory of your project and add the following lines:
+Flashbot and Akka use [Typesafe Config](https://github.com/lightbend/config) for configuration. Create a file named application.conf in src/main/resources and add the following lines:
 ```
 flashbot {
-  engine-root = "flashbot_data"
+  engine-root = target/flashbot_data
+}
+
+akka {
+  loglevel = INFO
 }
 ```
 
-This is the configuration file that we'll use to override and customize Flashbot behavior in later tutorials.
-
-This configures Akka to use LevelDB and the ./flashbot_data directory for all PersistentActors (including Flashbot TradingEngines) in the system. Check out the [reference config](https://github.com/infixtrading/flashbot/blob/master/modules/server/src/main/resources/reference.conf) to see all the defaults.
+This configures Akka to use LevelDB and the ./target/flashbot_data directory for all PersistentActors (including Flashbot TradingEngines) in the system. Check out the [reference config](https://github.com/infixtrading/flashbot/blob/master/modules/server/src/main/resources/reference.conf) to see all the defaults.
 
 ### 4. Create a default TradingEngine
 First, if you used the Giter8 template, delete the Hello.scala and HelloSpec.scala files that come with it:
@@ -64,25 +70,33 @@ package example
 import akka.actor.ActorSystem
 import akka.pattern.ask
 import akka.util.Timeout
+import com.infixtrading.flashbot.core.FlashbotConfig
 import com.infixtrading.flashbot.engine.TradingEngine
 import com.infixtrading.flashbot.models.api.{Ping, Pong}
 
+import java.time.Instant
 import scala.concurrent.Await
 import scala.concurrent.duration._
 
 object Server extends App {
+  // Load config
+  val config = FlashbotConfig.load
 
   // Create the actor system and trading engine
-  val system = ActorSystem("example-system")
+  val system = ActorSystem("example-system", config.akka)
   val engine = system.actorOf(TradingEngine.props("example-engine"))
 
   // Ping the trading engine. Prints the resulting Pong timestamp.
   implicit val timeout = Timeout(1.second)
   val pong = Await.result((engine ? Ping).mapTo[Pong], timeout.duration)
-  println(s"Engine started at: ${pong.startedAt}")
+  val startedAt = Instant.ofEpochMilli(pong.startedAt / 1000)
+
+  // Log engine start time to stdout
+  println(s"Engine started at: $startedAt")
 
   // Shutdown the system and exit.
-  system.terminate()
+  val term = Await.ready(system.terminate(), 5.seconds)
+  System.exit(if (term.value.get.isSuccess) 0 else 1)
 }
 ```
 
