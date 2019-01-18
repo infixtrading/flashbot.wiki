@@ -56,17 +56,14 @@ akka {
 This configures Akka to use LevelDB and the ./target/flashbot_data directory for all PersistentActors (including Flashbot TradingEngines) in the system. Check out the [reference config](https://github.com/infixtrading/flashbot/blob/master/modules/server/src/main/resources/reference.conf) to see all the defaults.
 
 ### 4. Create a default TradingEngine
-First, if you used the Giter8 template, delete the Hello.scala and HelloSpec.scala files that come with it:
+First, if you used the Giter8 template, delete the `example` package that comes with it:
 ```bash
-$ rm src/main/scala/example/Hello.scala
-$ rm src/test/scala/example/HelloSpec.scala
+$ rm -rf src/main/scala/example
 ```
 
-Create a new Scala file (src/main/scala/example/Server.scala) that will hold our main app. In it, we'll create a new actor system named "example-system" and a TradingEngine actor with the default props. Then we'll ping the engine to ensure that is started properly. Here's what Server.scala should look like:
+Create a new Scala file (src/main/scala/Server.scala) that will hold our main app. In it, we'll create a new actor system named "example-system" and a TradingEngine actor with the default props. Then we'll ping the engine to ensure that is started properly. Here's what Server.scala should look like:
 
 ```scala
-package example
-
 import akka.actor.ActorSystem
 import akka.pattern.ask
 import akka.util.Timeout
