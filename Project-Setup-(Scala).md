@@ -108,4 +108,4 @@ $ sbt run
 ```
 
 ## Cluster Mode
-
+A clustered Flashbot project is simply a properly configured Akka cluster that runs a number of `DataServer` and `TradingEngine` actors.
