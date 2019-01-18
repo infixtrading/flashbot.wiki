@@ -22,7 +22,7 @@ $ cd flashbot-scala-example
 $ sbt run
 [info] ... a bunch of logging ...
 [info] Running example.Hello
-hello world
+hello
 [success] Total time: 1 s, completed Jan 16, 2019 12:59:58 PM
 ```
 
