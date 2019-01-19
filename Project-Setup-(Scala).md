@@ -110,7 +110,39 @@ $ sbt run
 ## Cluster Mode
 A clustered Flashbot project is simply a properly configured Akka cluster that runs a number of `DataServer` and `TradingEngine` actors. An Akka cluster consists of nodes that communicate with each other over a network. In this section we'll create multiple Akka nodes, each in its own JVM on a single machine (localhost). In production, these nodes will be on separate machines, but the principle is the same.
 
-In this tutorial, we'll create a cluster of 2 nodes: One that runs a Coinbase market data server, and one that runs a trading engine which consumes data from the first node in order to run a backtest.
+In this section, we'll create a cluster of 2 nodes: One that runs a Coinbase market data server, and one that runs a trading engine which consumes data from the first node in order to run a backtest.
 
 ### 1. Start in standalone mode
-Follow the standalone instructions above to start a Flashbot project. We'll modify this project in the following steps to add cluster support.
+Follow the instructions above to make a standalone Flashbot project. This will be our starting point.
+
+### 2. Configure Akka Cluster
+Change application.conf so that it looks like this:
+```
+flashbot {
+  engine-root = target/flashbot_data
+
+}
+
+akka {
+  actor {
+    provider = "akka.cluster.ClusterActorRefProvider"
+  }
+
+  remote {
+    log-remote-lifecycle-events = off
+    netty.tcp {
+      hostname = 127.0.0.1
+      port = ${?akka.port}
+
+      bind-hostname = 127.0.0.1
+      bind-port = ${?akka.port}
+    }
+  }
+
+  cluster {
+    seed-nodes = [
+      "akka.tcp://ClusterSystem@127.0.0.1:2551"
+    ]
+  }
+}
+```
