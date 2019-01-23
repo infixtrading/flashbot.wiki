@@ -3,7 +3,7 @@ Flashbot is not a pre-packaged program. Rather, it's a framework for building yo
 This page contains a series of tutorials that walkthrough a typical Flashbot project. We'll start with an empty Java/Scala project, and by the end of the series we will have built a fully deployed market-making strategy to an AWS cluster, complete with backtesting and monitoring through a real-time dashboard.
 
 ## 1. Project Setup
-(Java tutorial, Scala tutorial)
+([Java tutorial](https://github.com/infixtrading/flashbot/wiki/Project-Setup-(Java)), [Scala tutorial](https://github.com/infixtrading/flashbot/wiki/Project-Setup-(Scala)))
 
 These tutorials show the basics of using Flashbot. They begin by creating a brand new Java/Scala project, and then show how to include Flashbot and do common things like ingesting data (trades and order books), browsing that data with a Grafana dashboard, and deploying in cluster mode.
 
