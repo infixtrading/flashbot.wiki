@@ -27,22 +27,14 @@ hello
 ```
 
 ### 2. Add the Flashbot dependency
-In the build.sbt, change the `libraryDependencies` line to:
-```
-libraryDependencies ++= Seq(scalaTest % Test,
-  "com.infixtrading" %% "flashbot-client" % "0.1.1",
-  "com.infixtrading" %% "flashbot-server" % "0.1.1"
-)
-```
-
-Along with the main Flashbot server components, and the Flashbot JVM client, this also pulls in Akka as a transitive dependency.
+Edit your build.sbt file per the [installation instructions](https://github.com/infixtrading/flashbot#sbt) in the README. This includes adding the Flashbot repository as well as the `flashbot-client` and `flashbot-server` dependencies. This also automatically pulls in Akka as a transitive dependency, which we'll use in our Main class.
 
 Additionally, you should add `fork in run := true` to your project settings. This allows `sbt run` to exit properly.
 
 The final built.sbt should look like this: [add link](http://google.com)
 
 ### 3. Configuration
-Flashbot and Akka use [Typesafe Config](https://github.com/lightbend/config) for configuration. Create a file named application.conf in src/main/resources and add the following lines:
+Flashbot (and Akka) use [Typesafe Config](https://github.com/lightbend/config) for configuration. Create a file named application.conf in src/main/resources and add the following lines:
 ```
 flashbot {
   engine-root = target/flashbot_data
@@ -53,7 +45,7 @@ akka {
 }
 ```
 
-This configures Akka to use LevelDB and the ./target/flashbot_data directory for all PersistentActors (including Flashbot TradingEngines) in the system. Check out the [reference config](https://github.com/infixtrading/flashbot/blob/master/modules/server/src/main/resources/reference.conf) to see all the defaults.
+This configures Akka to use LevelDB and the ./target/flashbot_data directory for all PersistentActors (including Flashbot TradingEngines) in the system. (Note that this the database for the TradingEngine itself, which is separate from the SQL database (PostgresQL or H2) that we'll be using to store market data). Check out the [reference config](https://github.com/infixtrading/flashbot/blob/master/modules/server/src/main/resources/reference.conf) to see all the defaults.
 
 ### 4. Create a default TradingEngine
 First, if you used the Giter8 template, delete the `example` package that comes with it:
