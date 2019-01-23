@@ -1,4 +1,6 @@
-Flashbot is not a pre-packaged program. Rather, it's a framework for building your own trading systems on the JVM. However, you do not need to be an expert in Java systems programming to deploy a Flashbot project, as the framework does most of the heavy lifting. This page contains a series of tutorials that walkthrough a typical Flashbot project. We'll start with an empty Java/Scala project, and by the end of the series we will have built a fully deployed market-making strategy, complete with backtesting and monitoring through a real-time dashboard and cluster support.
+Flashbot is not a pre-packaged program. Rather, it's a framework for building your own trading systems on the JVM. That said, you do not need to be an expert in Java systems programming to deploy a Flashbot project. In fact, one of the main goals of this project is to simplify real-world algorithmic trading (while making no compromises in power).
+
+This page contains a series of tutorials that walkthrough a typical Flashbot project. We'll start with an empty Java/Scala project, and by the end of the series we will have built a fully deployed market-making strategy to an AWS cluster, complete with backtesting and monitoring through a real-time dashboard.
 
 ## 1. Project Setup
 (Java tutorial, Scala tutorial)
