@@ -39,7 +39,7 @@ The final built.sbt should look like [this](https://github.com/infixtrading/flas
 Flashbot (and Akka) use [Typesafe Config](https://github.com/lightbend/config) for configuration. Create a file named application.conf in src/main/resources and add the following lines:
 ```
 flashbot {
-  engine-root = target/flashbot_data
+  engine-root = target/flashbot/engines
 }
 
 akka {
@@ -47,7 +47,7 @@ akka {
 }
 ```
 
-This configures Akka to use LevelDB and the ./target/flashbot_data directory for all TradingEngine persistence. This is where all bot state is saved. Note that this the database for the TradingEngine itself, which is separate from the SQL database (PostgresQL or H2) that we'll be using to store market data. Check out the [reference config](https://github.com/infixtrading/flashbot/blob/master/modules/server/src/main/resources/reference.conf) to see all the defaults.
+This configures Flashbot to use the <project_root>/target/flashbot/engines directory for all TradingEngine persistence. This is where all bot state is saved. Note that this is the data storage for the TradingEngine itself, which is separate from the SQL database (PostgresQL or H2) that we'll be using to store market data. Check out the [reference config](https://github.com/infixtrading/flashbot/blob/master/modules/server/src/main/resources/reference.conf) to see all the defaults.
 
 ### 4. Create a default TradingEngine
 First, if you used the Giter8 template, delete the `example` package that comes with it:
