@@ -47,7 +47,7 @@ akka {
 }
 ```
 
-This configures Akka to use LevelDB and the ./target/flashbot_data directory for all PersistentActors (including Flashbot TradingEngines) in the system. (Note that this the database for the TradingEngine itself, which is separate from the SQL database (PostgresQL or H2) that we'll be using to store market data). Check out the [reference config](https://github.com/infixtrading/flashbot/blob/master/modules/server/src/main/resources/reference.conf) to see all the defaults.
+This configures Akka to use LevelDB and the ./target/flashbot_data directory for all TradingEngine persistence. This is where all bot state is saved. Note that this the database for the TradingEngine itself, which is separate from the SQL database (PostgresQL or H2) that we'll be using to store market data. Check out the [reference config](https://github.com/infixtrading/flashbot/blob/master/modules/server/src/main/resources/reference.conf) to see all the defaults.
 
 ### 4. Create a default TradingEngine
 First, if you used the Giter8 template, delete the `example` package that comes with it:
