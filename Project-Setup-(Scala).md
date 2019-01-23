@@ -31,7 +31,7 @@ Edit your build.sbt file per the [installation instructions](https://github.com/
 
 Additionally, you should add `fork in run := true` to your project settings. This allows `sbt run` to exit properly.
 
-The final built.sbt should look like this: [add link](http://google.com)
+The final built.sbt should look like [this](https://github.com/infixtrading/flashbot-example-scala/blob/master/.gitignore).
 
 ### 3. Configuration
 Flashbot (and Akka) use [Typesafe Config](https://github.com/lightbend/config) for configuration. Create a file named application.conf in src/main/resources and add the following lines:
