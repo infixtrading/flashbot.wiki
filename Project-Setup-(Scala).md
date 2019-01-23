@@ -102,7 +102,52 @@ $ sbt run
 ```
 
 ### 6. Connect to market data from Coinbase
-Now we'll see first-hand how easy it is to build a real-time market data dashboard (including historical data!) by letting Flashbot ingest data directly from an exchange.
+Now that setup is out of the way, we'll see first-hand how easy it is to build a real-time market data dashboard (including historical data!) by letting Flashbot ingest data directly from an exchange.
+
+Our goal will be to acquire the following data sets for the both the BTC-USD and ETH-USD products on Coinbase:
+* Order books (real-time feed)
+* Trades (historical AND real-time feed)
+* 1-min price data (historical)
+
+The main thing we need to do is add the `flashbot.sources` and `flashbot.ingest` properties to the configuration file (src/main/resources/application.conf). Here's what the additional configs should look like in order to ingest data described above:
+```
+flashbot {
+  ...
+  sources {
+    # Declares the "btc_usd" and "eth_usd" pairs for the "coinbase" data source.
+    coinbase.sources = ["btc_usd", "eth_usd"]
+  }
+
+  ingest {
+    # Enables live-data ingest for the following data paths:
+    #   - "coinbase/btc_usd/book"
+    #   - "coinbase/btc_usd/trades"
+    #   - "coinbase/eth_usd/book"
+    #   - "coinbase/eth_usd/trades".
+    enabled = ["coinbase/*/book", "coinbase/*/trades"]
+
+    # Enables historical data backfills for the following data paths:
+    #   - "coinbase/btc_usd/candles_1m"
+    #   - "coinbase/btc_usd/trades"
+    #   - "coinbase/eth_usd/candles_1m"
+    #   - "coinbase/eth_usd/trades".
+    backfill = ["coinbase/*/candles_1m", "coinbase/*/trades"]
+
+    # Declares that we're not interested in 1-min price data, trade data, and order book data
+    # that's older than 180 days, 90 days, and 7 days, respectively. Flashbot's data ingest
+    # process will not request data outside of those time ranges, and will also actively delete
+    # data that falls out of it's retention period.
+    retention = [
+      ["*/*/candles_1m", "180d"],
+      ["*/*/trades", "90d"],
+      ["*/*/book", "7d"]
+    ]
+  }
+  ...
+}
+```
+
+The above is essentially all we need to do because Coinbase is a built-in data source in Flashbot. If you implement your own data source, or use a 3rd party one, the same config pattern should work as long as the data source supports the markets and data types we specify. Flashbot will complain they don't.
 
 ## Cluster Mode (Optional)
 A clustered Flashbot project is simply a properly configured Akka cluster that runs a number of `DataServer` and `TradingEngine` actors. An Akka cluster consists of nodes that communicate with each other over a network. In this section we'll create multiple Akka nodes, each in its own JVM on a single machine (localhost). In production, these nodes will be on separate machines, but the principle is the same.
