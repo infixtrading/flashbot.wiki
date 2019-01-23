@@ -3,7 +3,7 @@ This page describes two different ways to setup a Flashbot project in Scala:
 1. [Standalone mode](https://github.com/infixtrading/flashbot/wiki/Project-Setup-(Scala)#standalone-mode)
 2. [Cluster mode](https://github.com/infixtrading/flashbot/wiki/Project-Setup-(Scala)#cluster-mode)
 
-The source code for this tutorial can be found in the [flashbot-example-scala](https://github.com/infixtrading/flashbot-example-scala) repository.
+The source code for this tutorial can be found at [flashbot-starter-project](https://github.com/infixtrading/flashbot-scala-examples/tree/master/flashbot-starter-project).
 
 Looking for Java instructions? Go to [Project Setup (Java)](https://github.com/infixtrading/flashbot/wiki/Project-Setup-(Java))
 
@@ -13,14 +13,14 @@ We refer to a Flashbot project as "standalone" if the Akka system that it's runn
 ### 1. Create an SBT project
 Start a new SBT project. An easy way to do this is with the `scala-seed` Giter8 template, like this:
 ```bash
-# This tutorial uses the project name "Flashbot Scala Example", which initializes
-# the project in a new directory named "flashbot-scala-example".
+# This tutorial uses the project name "Flashbot Starter Project", which initializes
+# the project in a new directory named "flashbot-starter-project".
 $ sbt new scala/scala-seed.g8
 ```
 
 Ensure everything is working by navigating to the directory and running the project. This should print "hello" to the console.
 ```bash
-$ cd flashbot-scala-example
+$ cd flashbot-starter-project
 $ sbt run
 [info] ... a bunch of logging ...
 [info] Running example.Hello
@@ -33,7 +33,7 @@ Edit your build.sbt file per the [installation instructions](https://github.com/
 
 Additionally, you should add `fork in run := true` to your project settings. This allows `sbt run` to exit properly.
 
-The final built.sbt should look like [this](https://github.com/infixtrading/flashbot-example-scala/blob/master/build.sbt).
+The final build.sbt should look like [this](https://github.com/infixtrading/flashbot-scala-examples/blob/master/flashbot-starter-project/build.sbt).
 
 ### 3. Configuration
 Flashbot (and Akka) use [Typesafe Config](https://github.com/lightbend/config) for configuration. Create a file named application.conf in src/main/resources and add the following lines:
@@ -49,49 +49,49 @@ akka {
 
 This configures Flashbot to use the <project_root>/target/flashbot/engines directory for all TradingEngine persistence. This is where all bot state is saved. Note that this is the data storage for the TradingEngine itself, which is separate from the SQL database (PostgresQL or H2) that we'll be using to store market data. Check out the [reference config](https://github.com/infixtrading/flashbot/blob/master/modules/server/src/main/resources/reference.conf) to see all the defaults.
 
-### 4. Create a default TradingEngine
+### 4. Launch a simple TradingEngine
 First, if you used the Giter8 template, delete the `example` package that comes with it:
 ```bash
 $ rm -rf src/main/scala/example
 ```
 
-Create a new Scala file (src/main/scala/Server.scala) that will hold our main app. In it, we'll create a new actor system named "example-system" and a TradingEngine actor with the default props. Then we'll ping the engine to ensure that is started properly. Here's what Server.scala should look like:
+Create a new Scala file (src/main/scala/Engine.scala) that will hold our main app. In it, we'll create a new actor system named "example-system" and a TradingEngine actor with the default props. Then we'll ping the engine to ensure that is started properly. Here's what Engine.scala should look like:
 
 ```scala
 import akka.actor.ActorSystem
-import akka.pattern.ask
-import akka.util.Timeout
+import com.infixtrading.flashbot.client.FlashbotClient
 import com.infixtrading.flashbot.core.FlashbotConfig
 import com.infixtrading.flashbot.engine.TradingEngine
-import com.infixtrading.flashbot.models.api.{Ping, Pong}
 
-import java.time.Instant
 import scala.concurrent.Await
 import scala.concurrent.duration._
 
-object Server extends App {
+object Engine extends App {
   // Load config
   val config = FlashbotConfig.load
 
   // Create the actor system and trading engine
-  val system = ActorSystem("example-system", config.akka)
+  val system = ActorSystem("example-system", config.conf)
   val engine = system.actorOf(TradingEngine.props("example-engine"))
 
-  // Ping the trading engine. Prints the resulting Pong timestamp.
-  implicit val timeout = Timeout(1.second)
-  val pong = Await.result((engine ? Ping).mapTo[Pong], timeout.duration)
-  val startedAt = Instant.ofEpochMilli(pong.startedAt / 1000)
+  // Create a FlashbotClient
+  val client = new FlashbotClient(engine)
+
+  // Ping the trading engine.
+  // All client methods have an async version that return a future instead of blocking.
+  // In this case, that would be: client.pingAsync() => Future[Pong]
+  val pong = client.ping()
 
   // Log engine start time to stdout
-  println(s"Engine started at: $startedAt")
+  println(s"Engine started at: ${pong.startedAt}")
 
-  // Shutdown the system and exit.
+  // Gracefully shutdown the system and exit the program.
   val term = Await.ready(system.terminate(), 5.seconds)
   System.exit(if (term.value.get.isSuccess) 0 else 1)
 }
 ```
 
-### 5. Run it
+### 5. Check the engine for signs of life
 Executing `sbt run` should result in the following output:
 
 ```bash
@@ -100,6 +100,9 @@ $ sbt run
 [info] Engine started at: 2019-01-17T23:32:00.533Z
 [success] Total time: 5 s, completed Jan 17, 2019 5:32:01 PM
 ```
+
+### 6. Connect to market data from Coinbase
+Now we'll see first-hand how easy it is to build a real-time market data dashboard (including historical data!) by letting Flashbot ingest data directly from an exchange.
 
 ## Cluster Mode (Optional)
 A clustered Flashbot project is simply a properly configured Akka cluster that runs a number of `DataServer` and `TradingEngine` actors. An Akka cluster consists of nodes that communicate with each other over a network. In this section we'll create multiple Akka nodes, each in its own JVM on a single machine (localhost). In production, these nodes will be on separate machines, but the principle is the same.
