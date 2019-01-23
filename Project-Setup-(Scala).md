@@ -147,7 +147,39 @@ flashbot {
 }
 ```
 
-The above is essentially all we need to do because Coinbase is a built-in data source in Flashbot. If you implement your own data source, or use a 3rd party one, the same config pattern should work as long as the data source supports the markets and data types we specify. Flashbot will complain they don't.
+The above works because Coinbase is a built-in data source. If you implement your own data source, or use a 3rd party one, the same config pattern should work as long as the data source supports the markets and data types we specify. Flashbot will complain they don't.
+
+The last step is to spin up a `DataServer` so that it can perform the actual data ingest based on the config we just created. It only takes one line of code! Go back to Engine.scala and add the following line right below `val system = ...`:
+```scala
+// Spin up the data server
+val dataServer = system.actorOf(DataServer.props(config))
+```
+
+We are now ingesting data for the data we requested. But how do we view it? For that, we'll have to request it through the `FlashbotClient`, which is hooked up to the `TradingEngine`. So to link everything together, let's connect the trading engine to the data server. Change the line where we create the trading engine from this:
+```scala
+val engine = system.actorOf(TradingEngine.props("example-engine", config))
+```
+to this:
+```scala
+val engine = system.actorOf(TradingEngine.props("example-engine", config, dataServer))
+```
+
+So far, we have declared what data we need in `application.conf`, created a `DataServer` that will get that data for us, connected it to our main `TradinEngine`, and connected to the `TradingEngine` with a `FlashbotClient`.
+
+Now let's see everything in action!
+
+We will want to keep the program running so that the client can poll & print the market data as it's coming in from the data server. Right above the last three lines of `Engine.scala` where we exit the system, add the following lines:
+```scala
+val done = client.pollingMarketData[Trade]("coinbase/btc_usd/trades")
+  .take(100)
+  .runForeach(tradeMd => println(tradeMd))
+Await.ready(done, 5.minutes)
+```
+
+The source code of file in it's final state can be found [here](https://github.com/infixtrading/flashbot-scala-examples/tree/master/flashbot-starter-project/src/Engine.scala):
+
+At last, execute `sbt run` from the command line again. This program will print every live "btc_usd" trade that comes into the system until it reaches the 100th trade, or 5 minutes have passed, which ever comes first. The output of the program should look like this:
+
 
 ## Cluster Mode (Optional)
 A clustered Flashbot project is simply a properly configured Akka cluster that runs a number of `DataServer` and `TradingEngine` actors. An Akka cluster consists of nodes that communicate with each other over a network. In this section we'll create multiple Akka nodes, each in its own JVM on a single machine (localhost). In production, these nodes will be on separate machines, but the principle is the same.
