@@ -1,6 +1,4 @@
-This page describes how to setup a Flashbot project in Scala:
-
-The source code for this tutorial can be found at [flashbot-starter-project](https://github.com/infixtrading/flashbot-scala-examples/tree/master/flashbot-starter-project).
+*The source code for this tutorial can be found at [flashbot-starter-project](https://github.com/infixtrading/flashbot-scala-examples/tree/master/flashbot-starter-project).*
 
 Looking for Java instructions? Go to [Project Setup (Java)](https://github.com/infixtrading/flashbot/wiki/Project-Setup-(Java))
 
