@@ -183,10 +183,17 @@ $ sbt run
 
 ### 7. Open the dashboard in Grafana
 If you haven't yet, [install Grafana](http://docs.grafana.org/installation/). This guide assumes that it's running on localhost:3000 with the default login params (admin/admin). Otherwise you can update any of the following config keys:
-* flashbot.grafana.host = localhost
-* flashbot.grafana.port = 3000
-* flashbot.grafana.username = admin
-* flashbot.grafana.password = admin
+```
+flashbot {
+  grafana {
+    host = "localhost"
+    port = 3000
+    username = "admin"
+    password = "admin"
+  }
+}
+```
+
 
 Go to [http://localhost:3000](http://localhost:3000) and select the "Market Data" dashboard from the left main panel.
 
