@@ -1,6 +1,6 @@
 Welcome to the Flashbot documentation!
 
-The best way to learn Flashbot right now is by following along to the getting started guide below. The source code for each section can be found at the [Flashbot Java Examples](https://github.com/infixtrading/flashbot-scala-examples) and [Flashbot Scala Examples](https://github.com/infixtrading/flashbot-scala-examples) repos for Java and Scala respectively.
+The best way to learn Flashbot right now is by following along to the getting started guide below. The source code for each section can be found at the [Flashbot Java Examples](https://github.com/infixtrading/flashbot-java-examples) and [Flashbot Scala Examples](https://github.com/infixtrading/flashbot-scala-examples) repos for Java and Scala respectively.
 
 # Getting Started
 Flashbot is not a pre-packaged program. Rather, it's a framework for building your own trading systems on the JVM. That said, you do not need to be an expert in Java systems programming to deploy a Flashbot project. In fact, one of the main goals of this project is to simplify real-world algorithmic trading (while making no compromises in power).
