@@ -8,6 +8,7 @@ We'll start by backtesting on 1-min candles for the BTC-USD market on Coinbase. 
 Ensure the src/main/resources/application.conf file is configured to
 * Download one year of 1-min candles (as well as 3 months of trades, and an order book, which we'll use later)
 * Use the PostgreSQL DB
+
 Like this:
 ```
 flashbot {
