@@ -1,6 +1,4 @@
-*The source code for this tutorial can be found at:
-
-[flashbot-dmac-backtest (Scala)](https://github.com/infixtrading/flashbot-scala-examples/tree/master/flashbot-dmac-backtest) or [flashbot-dmac-backtest (Java)](https://github.com/infixtrading/flashbot-java-examples/tree/master/flashbot-dmac-backtest).*
+*The source code for this tutorial can be found at: [flashbot-dmac-backtest (Scala)](https://github.com/infixtrading/flashbot-scala-examples/tree/master/flashbot-dmac-backtest) or [flashbot-dmac-backtest (Java)](https://github.com/infixtrading/flashbot-java-examples/tree/master/flashbot-dmac-backtest).*
 
 This tutorial shows how to run the "Hello World" of algorithmic trading in Flashbot: Backtesting the Dual Moving Average Crossover strategy.
 
