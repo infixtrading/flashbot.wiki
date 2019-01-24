@@ -143,13 +143,13 @@ flashbot {
 
 The above works because Coinbase is a built-in data source. If you implement your own data source, or use a 3rd party one, the same config pattern should work as long as the data source supports the markets and data types we specify. Flashbot will complain they don't.
 
-The last step is to spin up a `DataServer` so that it can perform the actual data ingest based on the config we just created. It only takes one line of code! Go back to MarketDataDashboard.scala and add the following line right below `val system = ...`:
+The last step is to start a `DataServer` so that it can perform the actual data ingest based on the config we just created. It only takes one line of code! Go back to MarketDataDashboard.scala and add the following line right below `val system = ...`:
 ```scala
 // Spin up the data server
 val dataServer = system.actorOf(DataServer.props(config))
 ```
 
-We are now ingesting data for the data we requested. But how do we view it? For that, we'll have to request it through the `FlashbotClient`, which is hooked up to the `TradingEngine`. So to link everything together, let's connect the trading engine to the data server. Change the line where we create the trading engine from this:
+Now we have the necessary code that runs data ingest. But how do we inspect it? We'll start by requesting it through the `FlashbotClient`, which is hooked up to the `TradingEngine`. So to link everything together, let's connect the trading engine to the data server. Change the line where we create the trading engine from this:
 ```scala
 val engine = system.actorOf(TradingEngine.props("example-engine", config))
 ```
@@ -159,8 +159,6 @@ val engine = system.actorOf(TradingEngine.props("example-engine", config, dataSe
 ```
 
 So far, we have declared what data we need in `application.conf`, created a `DataServer` that will get that data for us, connected it to our main `TradinEngine`, and connected to the `TradingEngine` with a `FlashbotClient`.
-
-Now let's see everything in action!
 
 We will want to keep the program running so that the client can poll & print the market data as it's coming in from the data server. Right above the last three lines of `MarketDataDashboard.scala` where we exit the system, replace the `client.pong()` code with the following:
 ```scala
@@ -192,6 +190,4 @@ Go to [http://localhost:3000](http://localhost:3000) and select the "Market Data
 
 <screenshot>
 
-Congrats, you beat level 1!
-
-[In the next section](https://github.com/infixtrading/flashbot/wiki/Tutorial:-Running-a-Built-In-Strategy), we'll use similar Grafana dashboards to run backtests.
+This dashboard is created and managed by Flashbot. [In the next section](https://github.com/infixtrading/flashbot/wiki/Tutorial:-Running-a-Built-In-Strategy), we'll use other Grafana dashboard types to run backtests.
