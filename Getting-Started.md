@@ -5,7 +5,7 @@ This page contains a series of tutorials that walkthrough a typical Flashbot pro
 ## 1. Project Setup
 ([Java tutorial](https://github.com/infixtrading/flashbot/wiki/Project-Setup-(Java)), [Scala tutorial](https://github.com/infixtrading/flashbot/wiki/Project-Setup-(Scala)))
 
-These tutorials show the basics of using Flashbot. They begin by creating a brand new Java/Scala project, and then show how to include Flashbot and do common things like ingesting data (trades and order books), browsing that data with a Grafana dashboard, and deploying in cluster mode.
+These tutorials show the basics of using Flashbot. They begin by creating a brand new Java/Scala project, and then show how to include Flashbot and do common things like ingesting data (trades and order books) and browsing that data with a Grafana dashboard.
 
 ## 2. Backtesting
 (Java and Scala tutorial)
