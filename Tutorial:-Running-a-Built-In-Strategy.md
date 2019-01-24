@@ -14,8 +14,19 @@ flashbot {
   ...
   ingest {
     enabled = [
-      "coinbase/btc_usd/candles_1m", "coinbase/btc_usd/trades", "coinbase/btc_usd/book"]
-    backfill = []
+      "coinbase/btc_usd/candles_1m",
+      "coinbase/btc_usd/trades", 
+      "coinbase/btc_usd/book"
+    ]
+    backfill = [
+      "coinbase/btc_usd/candles_1m", 
+      "coinbase/btc_usd/trades"
+    ]
+    retention = [
+      ["*/*/candles_1m", "365d"],
+      ["*/*/trades", "90d"],
+      ["*/*/book", "1h"]
+    ]
   }
   ...
 }
