@@ -23,7 +23,9 @@ hello
 ### 2. Add the Flashbot dependency
 Edit your build.sbt file per the [installation instructions](https://github.com/infixtrading/flashbot#sbt) in the README. This includes adding the Flashbot repository as well as the `flashbot-client` and `flashbot-server` dependencies. This also automatically pulls in Akka as a transitive dependency, which we'll use in our Main class.
 
-Additionally, you should add `fork in run := true` to your project settings. This allows `sbt run` to exit properly.
+Additionally:
+1. Add `fork in run := true` to your project settings. This allows `sbt run` to exit properly.
+2. Remove the `organization` and `organizationName` settings.
 
 The final build.sbt should look like [this](https://github.com/infixtrading/flashbot-scala-examples/blob/master/flashbot-starter-project/build.sbt).
 
