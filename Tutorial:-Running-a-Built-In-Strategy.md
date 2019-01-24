@@ -13,6 +13,7 @@ Like this:
 ```
 flashbot {
   ...
+  db = "postgres"
   ingest {
     enabled = [
       "coinbase/btc_usd/candles_1m",
