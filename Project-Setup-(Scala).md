@@ -188,7 +188,7 @@ If you haven't yet, [install Grafana](http://docs.grafana.org/installation/). Th
 * flashbot.grafana.username = <string>
 * flashbot.grafana.password = <string>
 
-Go to [http://localhost:3000](http://localhost:3000) and select the "Market Data" dashboard from the left main panel. This dashboard, which is managed by the Flashbot engine, shows a real-time view of our data.
+Go to [http://localhost:3000](http://localhost:3000) and select the "Market Data" dashboard from the left main panel.
 
 <screenshot>
 
