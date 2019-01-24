@@ -187,6 +187,20 @@ $ sbt run
 ...
 ```
 
+### 7. Open the dashboard in Grafana
+If you haven't yet, [install Grafana](http://docs.grafana.org/installation/). This guide assumes that it's running on localhost:3000 with the default login params (admin/admin). Otherwise you can update any of the following config keys:
+* flashbot.grafana.host = <string>
+* flashbot.grafana.port = <int>
+* flashbot.grafana.username = <string>
+* flashbot.grafana.password = <string>
+
+Go to [http://localhost:3000](http://localhost:3000) and select the "Market Data" dashboard from the left main panel. This dashboard, which is managed by the Flashbot engine, shows a real-time view of our data.
+
+<screenshot>
+
+Congrats, you beat level 1!
+
+[In the next section](), we'll use similar Grafana dashboards to run backtests.
 
 
 ## Cluster Mode (Optional)
