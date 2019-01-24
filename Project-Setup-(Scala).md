@@ -199,4 +199,20 @@ Go to [http://localhost:3000](http://localhost:3000) and select the "Market Data
 
 <screenshot>
 
-This dashboard is created and managed by Flashbot. [In the next section](https://github.com/infixtrading/flashbot/wiki/Tutorial:-Running-a-Built-In-Strategy), we'll use other Grafana dashboard types to run backtests.
+### 8. Setup PostgreSQL database for persisting data (optional)
+You may be wondering where the market data is being saved, since we haven't setup a database yet. Flashbot DataServers always save data to a SQL database and is configured by default to use an *in-memory* embedded H2 database. This means that all data will be lost once the program exits. While this is useful in development, we'll need to data to disk in most cases.
+
+Flashbot includes two different database configurations: `h2` and `postgres`. The default config is `h2`, but you can change this by setting the `flashbot.db` property in application.conf:
+```
+flashbot {
+  db = "postgres"
+}
+```
+
+By default Flashbot expects the PostgreSQL database to be on localhost:5432 with the database name "flashbot". Username and password are also "flashbot"/"flashbot". These settings are configurable with the `dbHost`, `dbPort`, `dbName`, `dbUser`, and `dbPass` properties. These defaults are all listed near the bottom of the [reference.conf](https://github.com/infixtrading/flashbot/blob/master/modules/server/src/main/resources/reference.conf).
+
+You can also create your own database configurations in your application.conf similar to the included ones. Then you can enable one of them by setting the `flashbot.db` setting to their property key.
+
+### 9. Next steps
+
+Now we have a market data dashboard that is created and managed by Flashbot. [In the next section](https://github.com/infixtrading/flashbot/wiki/Tutorial:-Running-a-Built-In-Strategy), we'll use other Grafana dashboard types to run backtests.
