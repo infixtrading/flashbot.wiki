@@ -9,9 +9,9 @@ This page contains a series of tutorials that walkthrough a typical Flashbot pro
 These tutorials show the basics of using Flashbot. They begin by creating a brand new Java/Scala project, and then show how to include Flashbot and do common things like ingesting data (trades and order books) and browsing that data with a Grafana dashboard.
 
 ## 2. Backtesting
-(Java and Scala tutorial)
+([Java and Scala tutorial](https://github.com/infixtrading/flashbot/wiki/Tutorial:-Running-a-Built-In-Strategy))
 
-Backtesting and optimizing strategies is the most common Flashbot use case. This tutorial explains the basics of how a backtest is run and things to be aware of when running them, such as how to minimize slippage and ensure good performance. We'll demonstrate these concepts by using the dashboard to backtest the built-in MACD crossover strategy.
+Backtesting and optimizing strategies is the most common Flashbot use case. This tutorial explains the basics of how a backtest is run and things to be aware of when running them, such as how to minimize slippage and ensure good performance. We'll demonstrate these concepts by using the dashboard to backtest the built-in DMAC crossover strategy.
 
 ## 3. Launching a bot
 (Java and Scala tutorial)
