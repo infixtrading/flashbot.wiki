@@ -1,14 +1,8 @@
-This page describes two different ways to setup a Flashbot project in Scala:
-
-1. [Standalone mode](https://github.com/infixtrading/flashbot/wiki/Project-Setup-(Scala)#standalone-mode)
-2. [Cluster mode](https://github.com/infixtrading/flashbot/wiki/Project-Setup-(Scala)#cluster-mode)
+This page describes how to setup a Flashbot project in Scala:
 
 The source code for this tutorial can be found at [flashbot-starter-project](https://github.com/infixtrading/flashbot-scala-examples/tree/master/flashbot-starter-project).
 
 Looking for Java instructions? Go to [Project Setup (Java)](https://github.com/infixtrading/flashbot/wiki/Project-Setup-(Java))
-
-## Standalone Mode
-We refer to a Flashbot project as "standalone" if the Akka system that it's running on consists of only one node. Flashbot standlone projects can therefore be run on a non-clustered Akka actor system, as is done in this example and in tests.
 
 ### 1. Create an SBT project
 Start a new SBT project. An easy way to do this is with the `scala-seed` Giter8 template, like this:
@@ -200,45 +194,4 @@ Go to [http://localhost:3000](http://localhost:3000) and select the "Market Data
 
 Congrats, you beat level 1!
 
-[In the next section](), we'll use similar Grafana dashboards to run backtests.
-
-
-## Cluster Mode (Optional)
-A clustered Flashbot project is simply a properly configured Akka cluster that runs a number of `DataServer` and `TradingEngine` actors. An Akka cluster consists of nodes that communicate with each other over a network. In this section we'll create multiple Akka nodes, each in its own JVM on a single machine (localhost). In production, these nodes will be on separate machines, but the principle is the same.
-
-In this section, we'll create a cluster of 2 nodes: One that runs a Coinbase market data server, and one that runs a trading engine which consumes data from the first node in order to run a backtest.
-
-### 1. Start in standalone mode
-Follow the instructions above to make a standalone Flashbot project. This will be our starting point.
-
-### 2. Configure Akka Cluster
-Change application.conf so that it looks like this:
-```
-flashbot {
-  engine-root = target/flashbot_data
-
-}
-
-akka {
-  actor {
-    provider = "akka.cluster.ClusterActorRefProvider"
-  }
-
-  remote {
-    log-remote-lifecycle-events = off
-    netty.tcp {
-      hostname = 127.0.0.1
-      port = ${?akka.port}
-
-      bind-hostname = 127.0.0.1
-      bind-port = ${?akka.port}
-    }
-  }
-
-  cluster {
-    seed-nodes = [
-      "akka.tcp://ClusterSystem@127.0.0.1:2551"
-    ]
-  }
-}
-```
+[In the next section](https://github.com/infixtrading/flashbot/wiki/Tutorial:-Running-a-Built-In-Strategy), we'll use similar Grafana dashboards to run backtests.
