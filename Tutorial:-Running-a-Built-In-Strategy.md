@@ -2,4 +2,4 @@
 
 This tutorial shows how to run the "Hello World" of algorithmic trading in Flashbot: Backtesting the Dual Moving Average Crossover strategy.
 
-*This tutorial builds on the example project from the [Project Setup](https://github.com/infixtrading/flashbot/wiki/Project-Setup-(Scala)) guide.*
+## 1. Collect data
