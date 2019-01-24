@@ -1,1 +1,1 @@
-Built in
+*This tutorial builds on the example project from the [Project Setup](https://github.com/infixtrading/flashbot/wiki/Project-Setup-(Scala)) guide.*
