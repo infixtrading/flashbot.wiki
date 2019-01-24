@@ -55,7 +55,7 @@ First, if you used the Giter8 template, delete the `example` package that comes 
 $ rm -rf src/main/scala/example
 ```
 
-Create a new Scala file (src/main/scala/Engine.scala) that will hold our main app. In it, we'll create a new actor system named "example-system" and a TradingEngine actor with the default props. Then we'll ping the engine to ensure that is started properly. Here's what Engine.scala should look like:
+Create a new Scala file (src/main/scala/MarketDataDashboard.scala) that will hold our main app. In it, we'll create a new actor system named "example-system" and a TradingEngine actor with the default props. Then we'll ping the engine to ensure that is started properly. Here's what MarketDataDashboard.scala should look like:
 
 ```scala
 import akka.actor.ActorSystem
@@ -149,7 +149,7 @@ flashbot {
 
 The above works because Coinbase is a built-in data source. If you implement your own data source, or use a 3rd party one, the same config pattern should work as long as the data source supports the markets and data types we specify. Flashbot will complain they don't.
 
-The last step is to spin up a `DataServer` so that it can perform the actual data ingest based on the config we just created. It only takes one line of code! Go back to Engine.scala and add the following line right below `val system = ...`:
+The last step is to spin up a `DataServer` so that it can perform the actual data ingest based on the config we just created. It only takes one line of code! Go back to MarketDataDashboard.scala and add the following line right below `val system = ...`:
 ```scala
 // Spin up the data server
 val dataServer = system.actorOf(DataServer.props(config))
@@ -168,17 +168,25 @@ So far, we have declared what data we need in `application.conf`, created a `Dat
 
 Now let's see everything in action!
 
-We will want to keep the program running so that the client can poll & print the market data as it's coming in from the data server. Right above the last three lines of `Engine.scala` where we exit the system, add the following lines:
+We will want to keep the program running so that the client can poll & print the market data as it's coming in from the data server. Right above the last three lines of `MarketDataDashboard.scala` where we exit the system, replace the `client.pong()` code with the following:
 ```scala
+// Poll and print trades for 10 seconds.
 val done = client.pollingMarketData[Trade]("coinbase/btc_usd/trades")
-  .take(100)
-  .runForeach(tradeMd => println(tradeMd))
-Await.ready(done, 5.minutes)
+  .runForeach(println)
+Await.ready(done, 10 seconds)
 ```
 
-The source code of file in it's final state can be found [here](https://github.com/infixtrading/flashbot-scala-examples/tree/master/flashbot-starter-project/src/Engine.scala):
+The source code of file in it's final state can be found [here](https://github.com/infixtrading/flashbot-scala-examples/blob/master/flashbot-starter-project/src/main/scala/MarketDataDashboard.scala):
 
-At last, execute `sbt run` from the command line again. This program will print every live "btc_usd" trade that comes into the system until it reaches the 100th trade, or 5 minutes have passed, which ever comes first. The output of the program should look like this:
+At last, execute `sbt run` from the command line again. This program will print every live "btc_usd" trade that for 10 seconds. The output of the program should look like this:
+
+```bash
+$ sbt run
+...
+... todo: output
+...
+```
+
 
 
 ## Cluster Mode (Optional)
