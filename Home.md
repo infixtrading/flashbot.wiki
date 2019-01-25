@@ -14,7 +14,7 @@ These tutorials show the basics of using Flashbot. They begin by creating a bran
 * [Scala tutorial](https://github.com/infixtrading/flashbot/wiki/Project-Setup-(Scala)) ([source](https://github.com/infixtrading/flashbot-scala-examples/tree/master/flashbot-starter-project))
 
 ## 2. Backtesting
-Backtesting and optimizing strategies is the most common Flashbot use case. This tutorial explains the basics of how a backtest is run and things to be aware of when running them, such as how to minimize slippage and ensure good performance. We'll demonstrate these concepts by using the dashboard to backtest the built-in DMAC crossover strategy.
+Backtesting and optimizing strategies is the most common Flashbot use case. This tutorial explains the basics of how a backtest is run, either through the `FlashbotClient` or a dashboard. We'll demonstrate these concepts by using the dashboard to backtest the built-in DMAC crossover strategy.
 
 [Tutorial](https://github.com/infixtrading/flashbot/wiki/Tutorial:-Running-a-Built-In-Strategy)
 
