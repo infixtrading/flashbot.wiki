@@ -25,7 +25,7 @@ A "bot" is simply a strategy that is configured with some parameters and which i
 [Tutorial](http://google.com)
 
 ## 4. Developing a custom strategy
-The built-in MACD strategy is great, but if you're using Flashbot, you're probably looking to develop more advanced strategies. So, now that we're comfortable with the basics, let's start the real fun. In this tutorial we'll create a custom market-making strategy. Additionally, we'll backtest on historical order book data (which is automatically downloaded by Flashbot), simulate exchange fees and latency, write emit custom metrics/reports, and setup fail-safes that shut down the strategy when it detects anomalous market conditions or unreachable exchanges.
+The built-in DMAC strategy is great, but if you're using Flashbot, you're probably looking to develop more advanced strategies. So, now that we're comfortable with the basics, let's start the real fun. In this tutorial we'll create a custom market-making strategy. Additionally, we'll backtest on historical order book data (which is automatically downloaded by Flashbot), simulate exchange fees and latency, write emit custom metrics/reports, and setup fail-safes that shut down the strategy when it detects anomalous market conditions or unreachable exchanges.
 
 [Tutorial](http://google.com)
 
