@@ -10,10 +10,8 @@ This page contains a series of tutorials that walkthrough a typical Flashbot pro
 ## 1. Project Setup
 These tutorials show the basics of using Flashbot. They begin by creating a brand new Java/Scala project, and then show how to include Flashbot and do common things like ingesting data (trades and order books) and browsing that data with a Grafana dashboard.
 
-* [Java tutorial](https://github.com/infixtrading/flashbot/wiki/Project-Setup-(Java))
-* [Scala tutorial](https://github.com/infixtrading/flashbot/wiki/Project-Setup-(Scala))
-* [Java source](https://github.com/infixtrading/flashbot-java-examples/tree/master/flashbot-starter-project)
-* [Scala source](https://github.com/infixtrading/flashbot-scala-examples/tree/master/flashbot-starter-project)
+* [Java tutorial](https://github.com/infixtrading/flashbot/wiki/Project-Setup-(Java)) ([source](https://github.com/infixtrading/flashbot-java-examples/tree/master/flashbot-starter-project))
+* [Scala tutorial](https://github.com/infixtrading/flashbot/wiki/Project-Setup-(Scala)) ([source](https://github.com/infixtrading/flashbot-scala-examples/tree/master/flashbot-starter-project))
 
 ## 2. Backtesting
 Backtesting and optimizing strategies is the most common Flashbot use case. This tutorial explains the basics of how a backtest is run and things to be aware of when running them, such as how to minimize slippage and ensure good performance. We'll demonstrate these concepts by using the dashboard to backtest the built-in DMAC crossover strategy.
