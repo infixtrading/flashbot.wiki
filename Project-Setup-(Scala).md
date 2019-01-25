@@ -215,4 +215,4 @@ You can also create your own database configurations in your application.conf si
 
 ### 9. Next steps
 
-Now we have a market data dashboard that is created and managed by Flashbot. [In the next section](https://github.com/infixtrading/flashbot/wiki/Tutorial:-Running-a-Built-In-Strategy), we'll use other Grafana dashboard types to run backtests.
+Now we have a market data dashboard that is created and managed by Flashbot. [In the next section](https://github.com/infixtrading/flashbot/wiki/Tutorial:-Backtesting-a-Built-In-Strategy), we'll use other Grafana dashboard types to run backtests.
