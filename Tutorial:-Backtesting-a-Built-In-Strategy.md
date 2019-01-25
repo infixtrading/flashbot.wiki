@@ -2,7 +2,14 @@
 
 This tutorial shows how to run the "Hello World" of algorithmic trading in Flashbot: Backtesting the Dual Moving Average Crossover strategy.
 
-## 1. Collect BTC/USD data
+**Contents**
+1. [Collect market data](https://github.com/infixtrading/flashbot/wiki/Tutorial:-Backtesting-a-Built-In-Strategy#1-collect-market-data)
+2. [Run backtests using FlashbotClient](https://github.com/infixtrading/flashbot/wiki/Tutorial:-Backtesting-a-Built-In-Strategy#2-run-backtests-using-flashbotclient)
+3. [Run backtests using the dashboard](https://github.com/infixtrading/flashbot/wiki/Tutorial:-Backtesting-a-Built-In-Strategy#3-run-backtests-using-the-dashboard)
+
+****
+
+## 1. Collect market data
 We'll start by backtesting on 1-min candles for the BTC-USD market on Coinbase. To save this data, make sure that you setup the PostgreSQL database as described on the [Project Setup](https://github.com/infixtrading/flashbot/wiki/Project-Setup-(Scala)#8-setup-postgresql-database-for-persisting-data-optional) page.
 
 Ensure the src/main/resources/application.conf file is configured to
