@@ -28,9 +28,9 @@ So far we've seen how to backtest strategies on historical data. Now that we hav
 ## 4. Developing a custom strategy
 The built-in DMAC strategy is great, but if you're using Flashbot, you're probably looking to develop more advanced strategies. So, now that we're comfortable with the basics, let's start the real fun. In this tutorial we'll create a custom market-making strategy and run it on live order book data. Additionally, we'll backtest on historical candle data, simulate exchange fees and latency, write emit custom metrics/reports, and setup fail-safes that shut down the strategy when it detects anomalous market conditions or unreachable exchanges.
 
-[Tutorial](https://github.com/infixtrading/flashbot/wiki/Custom-Strategy:-Market-Making) ([Java source](https://github.com/infixtrading/flashbot-java-examples/tree/master/flashbot-market-maker), [Scala source](https://github.com/infixtrading/flashbot-scala-examples/tree/master/flashbot-market-maker))
+* [Tutorial](https://github.com/infixtrading/flashbot/wiki/Custom-Strategy:-Market-Making) ([Java source](https://github.com/infixtrading/flashbot-java-examples/tree/master/flashbot-market-maker), [Scala source](https://github.com/infixtrading/flashbot-scala-examples/tree/master/flashbot-market-maker))
 
 ## 5. Deploying to AWS
 Now that we have a custom market making strategy working locally, we'll go through the process of deploying it on a cluster of AWS servers. We'll use just 2 nodes this time. One which is responsible for ingesting and serving market data, and another which manages and runs the live bot.
 
-[Tutorial](https://github.com/infixtrading/flashbot/wiki/Deploying-to-AWS)
+* [Tutorial](https://github.com/infixtrading/flashbot/wiki/Deploying-to-AWS)
