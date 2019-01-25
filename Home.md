@@ -8,7 +8,7 @@ Flashbot is not a pre-packaged program. Rather, it's a framework for building yo
 This page contains a series of tutorials that walkthrough a typical Flashbot project. We'll start with an empty Java/Scala project, and by the end of the series we will have built a fully deployed market-making strategy to an AWS cluster, complete with backtesting and monitoring through a real-time dashboard.
 
 ## 1. Project Setup
-These tutorials show the basics of using Flashbot. They begin by creating a brand new Java/Scala project, and then show how to include Flashbot and do common things like ingesting data (trades and order books) and browsing that data with a Grafana dashboard.
+These tutorials show the basics of using Flashbot. They begin by creating a brand new Java/Scala project, and then show how to include Flashbot and do common things like ingesting data (trades, candles, and order books) and browsing that data with a Grafana dashboard.
 
 * [Java tutorial](https://github.com/infixtrading/flashbot/wiki/Project-Setup-(Java)) ([source](https://github.com/infixtrading/flashbot-java-examples/tree/master/flashbot-starter-project))
 * [Scala tutorial](https://github.com/infixtrading/flashbot/wiki/Project-Setup-(Scala)) ([source](https://github.com/infixtrading/flashbot-scala-examples/tree/master/flashbot-starter-project))
@@ -16,20 +16,20 @@ These tutorials show the basics of using Flashbot. They begin by creating a bran
 ## 2. Backtesting
 Backtesting and optimizing strategies is the most common Flashbot use case. This tutorial explains the basics of how a backtest is run and things to be aware of when running them, such as how to minimize slippage and ensure good performance. We'll demonstrate these concepts by using the dashboard to backtest the built-in DMAC crossover strategy.
 
-[Java and Scala tutorial](https://github.com/infixtrading/flashbot/wiki/Tutorial:-Running-a-Built-In-Strategy)
+[Tutorial](https://github.com/infixtrading/flashbot/wiki/Tutorial:-Running-a-Built-In-Strategy)
 
 
 ## 3. Launching a bot
 A "bot" is simply a strategy that is configured with some parameters and which is managed by the Flashbot framework so that it is constantly running. Bots can run in "paper" or "live" mode. Paper mode simulates orders locally, while live mode, predictably, submits real orders to exchanges. Any bot that exists in your Flashbot system has it's own live dashboard so that you have full visibility into what is happening.
 
-[Java and Scala tutorial](http://google.com)
+[Tutorial](http://google.com)
 
 ## 4. Developing a custom strategy
 The built-in MACD strategy is great, but if you're using Flashbot, you're probably looking to develop more advanced strategies. So, now that we're comfortable with the basics, let's start the real fun. In this tutorial we'll create a custom market-making strategy. Additionally, we'll backtest on historical order book data (which is automatically downloaded by Flashbot), simulate exchange fees and latency, write emit custom metrics/reports, and setup fail-safes that shut down the strategy when it detects anomalous market conditions or unreachable exchanges.
 
-[Java and Scala tutorial](http://google.com)
+[Tutorial](http://google.com)
 
 ## 5. Cluster mode
 Now that we have a powerful custom strategy working locally, we'll go through the process of deploying it on a cluster of AWS servers. We'll use just 2 nodes this time. One which is responsible for ingesting and serving market data, and another which manages and runs the live bot.
 
-[Java and Scala tutorial](http://google.com)
+[Tutorial](http://google.com)
