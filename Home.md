@@ -18,7 +18,7 @@ This tutorial shows how to start a new Flashbot project and do common things lik
 ## 2. Backtesting
 Backtesting and optimizing strategies is the most common Flashbot use case. This tutorial explains the basics of how a backtest is run, either programmatically using the `FlashbotClient` class or interactively through the dashboard. We'll demonstrate by collecting Coinbase data and running backtests on the built-in DMAC crossover strategy.
 
-* [Tutorial](https://github.com/infixtrading/flashbot/wiki/Running-a-Built-In-Strategy) ([Java source](https://github.com/infixtrading/flashbot-java-examples/tree/master/flashbot-dmac-backtest), [Scala source](https://github.com/infixtrading/flashbot-scala-examples/tree/master/flashbot-dmac-backtest))
+* [Tutorial](https://github.com/infixtrading/flashbot/wiki/Backtesting-a-Built-In-Strategy) ([Java source](https://github.com/infixtrading/flashbot-java-examples/tree/master/flashbot-dmac-backtest), [Scala source](https://github.com/infixtrading/flashbot-scala-examples/tree/master/flashbot-dmac-backtest))
 
 ## 3. Launching a bot
 So far we've seen how to backtest strategies on historical data. Now that we have selected a strategy and found optimal parameters, it's time to launch the strategy on live data by creating a bot.
