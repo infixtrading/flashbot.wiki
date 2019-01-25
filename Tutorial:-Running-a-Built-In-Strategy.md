@@ -54,14 +54,14 @@ Ensure Grafana is setup ([instructions](https://github.com/infixtrading/flashbot
 
 Open Grafana in a web browser ([http://localhost:3000] by default) and select the "DMAC Backtest" dashboard in the left panel. This dashboard is automatically created because Flashbot creates a backtest dashboard for all configured strategies, including the built-in ones like DMAC.
 
-### 3. Backtest on candles
+## 3. Backtest on candles
 The DMAC strategy can run on either candle data or trade data. Let's start with 1-min candles. Set the time range (top right of the dashboard) to be one year and update the options at the top of the page to use the Coinbase exchange and "candles_1m" data type. This will immediately show the results of the backtest. It should look something like this:
 
 todo: screenshot
 
 This uses the default strategy parameters of 7 day short SMA and 30 day long SMA but those can also be updated. Try to change those parameters and see how that affects the strategy's performance.
 
-### 4. Backtest on trades
+## 4. Backtest on trades
 Change the dashboard time range to 3 months and the data type option to "trades".
 
 You'll see that the performance of the strategy is slightly different than running on candles. This happens because when the strategy runs on trades, it is able to react to the market immediately. When running on 1-min candles, we're only able to react to prices once per minute.
