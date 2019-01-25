@@ -65,3 +65,6 @@ This uses the default strategy parameters of 7 day short SMA and 30 day long SMA
 Change the dashboard time range to 3 months and the data type option to "trades".
 
 You'll see that the performance of the strategy is slightly different than running on candles. This happens because when the strategy runs on trades, it is able to react to the market immediately. When running on 1-min candles, we're only able to react to prices once per minute.
+
+## 5. Custom strategies
+In the [next section](https://github.com/infixtrading/flashbot/wiki/Tutorial:-Market-Making-Bot), we'll learn how to create custom strategies and backtest them in a similar way. When you feel comfortable with that, come back to this section and try to create a custom DMAC strategy that uses exponential moving average instead of simple moving average.
