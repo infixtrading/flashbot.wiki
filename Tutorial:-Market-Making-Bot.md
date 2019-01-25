@@ -1,1 +1,3 @@
-Building a simple market maker
+In this tutorial we will write a custom market making trading strategy and run it on live Coinbase order book data.
+
+*The source code for this tutorial can be found at: [flashbot-market-maker (Scala)](https://github.com/infixtrading/flashbot-scala-examples/tree/master/flashbot-market-maker) or [flashbot-market-maker (Java)](https://github.com/infixtrading/flashbot-java-examples/tree/master/flashbot-market-maker).*
