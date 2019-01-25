@@ -1,1 +1,1 @@
-bots
+A bot is simply a strategy that is configured with some parameters and which is managed by the Flashbot framework so that it is constantly running. Bots can run in "paper" or "live" mode. Paper mode simulates orders locally, while live mode, predictably, submits real orders to exchanges. Any bot that exists in your Flashbot system has it's own live dashboard so that you have full visibility into what is happening.
