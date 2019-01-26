@@ -10,7 +10,7 @@ The best way to learn Flashbot right now is by following along to the getting st
   * [Launching a Bot](https://github.com/infixtrading/flashbot/wiki#3-launching-a-bot)
   * [Custom Market Making Strategy](https://github.com/infixtrading/flashbot/wiki#4-custom-market-making-strategy)
   * [Deploying to AWS](https://github.com/infixtrading/flashbot/wiki#5-deploying-to-aws)
-* [Writing Custom Strategies](https://github.com/infixtrading/flashbot/wiki/Writing-Custom-Strategies)
+* [Custom Strategies](https://github.com/infixtrading/flashbot/wiki/Custom-Strategies)
 * [Custom Data Sources](https://github.com/infixtrading/flashbot/wiki/Custom-Data-Sources)
 * [Concepts](https://github.com/infixtrading/flashbot/wiki/Concepts)
 
