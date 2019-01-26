@@ -2,6 +2,18 @@ Welcome to the Flashbot documentation!
 
 The best way to learn Flashbot right now is by following along to the getting started guide below. The source code for each section can be found at the [Flashbot Java Examples](https://github.com/infixtrading/flashbot-java-examples) and [Flashbot Scala Examples](https://github.com/infixtrading/flashbot-scala-examples) repos for Java and Scala respectively.
 
+**Documentation Contents**
+
+* *Tutorials*
+  * [Project Setup](https://github.com/infixtrading/flashbot/wiki#1-project-setup)
+  * [Backtesting](https://github.com/infixtrading/flashbot/wiki#2-backtesting)
+  * [Launching a Bot](https://github.com/infixtrading/flashbot/wiki#3-launching-a-bot)
+  * [Custom Market Making Strategy](https://github.com/infixtrading/flashbot/wiki#4-custom-market-making-strategy)
+  * [Deploying to AWS](https://github.com/infixtrading/flashbot/wiki#5-deploying-to-aws)
+* [Writing Custom Strategies](https://github.com/infixtrading/flashbot/wiki/Writing-Custom-Strategies)
+* [Custom Data Sources](https://github.com/infixtrading/flashbot/wiki/Custom-Data-Sources)
+* [Concepts](https://github.com/infixtrading/flashbot/wiki/Concepts)
+
 ****
 
 ## Getting Started Tutorials
@@ -20,12 +32,12 @@ Backtesting and optimizing strategies is the most common Flashbot use case. This
 
 * [Tutorial](https://github.com/infixtrading/flashbot/wiki/Backtesting-a-Built-In-Strategy) ([Java source](https://github.com/infixtrading/flashbot-java-examples/tree/master/flashbot-dmac-backtest), [Scala source](https://github.com/infixtrading/flashbot-scala-examples/tree/master/flashbot-dmac-backtest))
 
-### 3. Launching a bot
+### 3. Launching a Bot
 So far we've seen how to backtest strategies on historical data. Now that we have selected a strategy and found optimal parameters, it's time to launch the strategy on live data by creating a bot.
 
 * [Tutorial](https://github.com/infixtrading/flashbot/wiki/Managing-Bots) ([Java source](https://github.com/infixtrading/flashbot-java-examples/tree/master/flashbot-bots), [Scala source](https://github.com/infixtrading/flashbot-scala-examples/tree/master/flashbot-bots))
 
-### 4. Developing a custom strategy
+### 4. Custom Market Making Strategy
 The built-in DMAC strategy is great, but if you're using Flashbot, you're probably looking to develop more advanced strategies. So, now that we're comfortable with the basics, let's start the real fun.
 
 In this tutorial we'll create a custom market-making strategy and run it on live order book data. Additionally, we'll backtest on historical candle data, simulate exchange fees and latency, write emit custom metrics/reports, and setup fail-safes that shut down the strategy when it detects anomalous market conditions or unreachable exchanges.
