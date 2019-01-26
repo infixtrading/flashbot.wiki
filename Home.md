@@ -4,7 +4,7 @@ The best way to learn Flashbot right now is by following along to the getting st
 
 **Documentation Contents**
 
-* *Tutorials*
+* Tutorials
   * [Project Setup](https://github.com/infixtrading/flashbot/wiki#1-project-setup)
   * [Backtesting](https://github.com/infixtrading/flashbot/wiki#2-backtesting)
   * [Launching a Bot](https://github.com/infixtrading/flashbot/wiki#3-launching-a-bot)
