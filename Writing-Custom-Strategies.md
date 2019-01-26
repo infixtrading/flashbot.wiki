@@ -1,0 +1,3 @@
+To implement a custom Flashbot strategy, you have to create a new Scala/Java class that extends the [`com.infixtrading.flashbot.engine.Strategy`](https://github.com/infixtrading/flashbot/blob/master/modules/server/src/main/scala/com/infixtrading/flashbot/engine/Strategy.scala) abstract class. Strategy instances are created and managed by Flashboot. This page describes how to implement each of the methods, how these methods are called by Flashbot, and the basics of placing and managing orders upon incoming data.
+
+*Check out [Custom Strategy: Market Making](https://github.com/infixtrading/flashbot/wiki/Custom-Strategy:-Market-Making) tutorial for a step-by-step strategy building guide with code examples.*
