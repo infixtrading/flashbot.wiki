@@ -1,8 +1,18 @@
-This page shows how to setup a live Flashbot market data dashboard starting from a brand new Scala project.
-
-*The source code for this tutorial can be found at [flashbot-starter-project](https://github.com/infixtrading/flashbot-scala-examples/tree/master/flashbot-starter-project).*
+This page shows how to setup Flashbot in a brand new Scala project.
 
 Looking for Java instructions? Go to [Project Setup (Java)](https://github.com/infixtrading/flashbot/wiki/Project-Setup-(Java))
+
+**Contents**
+1. [Create an SBT project](https://github.com/infixtrading/flashbot/wiki/Tutorial:-Backtesting-a-Built-In-Strategy#1-collect-market-data)
+2. [Add the Flashbot dependency](https://github.com/infixtrading/flashbot/wiki/Tutorial:-Backtesting-a-Built-In-Strategy#2-run-backtests-using-flashbotclient)
+3. [Configuration](https://github.com/infixtrading/flashbot/wiki/Tutorial:-Backtesting-a-Built-In-Strategy#3-run-backtests-using-the-dashboard)
+4. [Launch a simple TradingEngine](https://github.com/infixtrading/flashbot/wiki/Tutorial:-Backtesting-a-Built-In-Strategy#3-run-backtests-using-the-dashboard)
+
+*The source code for this tutorial can be found at:*
+* Java: [flashbot-starter-project](https://github.com/infixtrading/flashbot-java-examples/tree/master/flashbot-starter-project)
+* Scala: [flashbot-starter-project](https://github.com/infixtrading/flashbot-scala-examples/tree/master/flashbot-starter-project)
+
+****
 
 ### 1. Create an SBT project
 Start a new SBT project. An easy way to do this is with the `scala-seed` Giter8 template, like this:
