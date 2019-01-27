@@ -49,6 +49,7 @@ This configures Flashbot to use the <project_root>/target/flashbot/engines direc
 First, if you used the Giter8 template, delete the `example` package that comes with it:
 ```bash
 $ rm -rf src/main/scala/example
+$ rm -rf src/test/scala/example
 ```
 
 Create a new Scala file (src/main/scala/MarketDataDashboard.scala) that will hold our main app. In it, we'll create a new actor system named "example-system" and a TradingEngine actor with the default props. Then we'll ping the engine to ensure that is started properly. Here's what MarketDataDashboard.scala should look like:
