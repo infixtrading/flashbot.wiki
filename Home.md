@@ -32,7 +32,7 @@ This tutorial shows how to start a new Flashbot project and how to interact with
 This tutorial will show the basics of ingesting data (trades, candles, and order books). We'll also setup a SQL database for market data persistence and a Grafana dashboard for browsing that data.
 
 ### 3. Backtesting
-Backtesting and optimizing strategies is the most common Flashbot use case. This tutorial explains the basics of how a backtest is run, either programmatically using the `FlashbotClient` class or interactively through the dashboard. We'll demonstrate by collecting Coinbase data and running backtests on the built-in DMAC crossover strategy.
+Backtesting and optimizing strategies is a core use case of Flashbot. This tutorial explains the basics of how a backtest is run, either programmatically using the `FlashbotClient` class or interactively through the dashboard. We'll demonstrate by collecting Coinbase data and running backtests on the built-in DMAC crossover strategy.
 
 * [Tutorial](https://github.com/infixtrading/flashbot/wiki/Backtesting-a-Built-In-Strategy) ([Java source](https://github.com/infixtrading/flashbot-java-examples/tree/master/flashbot-dmac-backtest), [Scala source](https://github.com/infixtrading/flashbot-scala-examples/tree/master/flashbot-dmac-backtest))
 
