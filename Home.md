@@ -1,5 +1,6 @@
 Welcome to the Flashbot documentation!
 
+
 The best way to learn Flashbot right now is by following along to the getting started tutorials below. The source code for each section can be found at the [Flashbot Java Examples](https://github.com/infixtrading/flashbot-java-examples) and [Flashbot Scala Examples](https://github.com/infixtrading/flashbot-scala-examples) repos.
 
 **Documentation Contents**
